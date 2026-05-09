@@ -33,13 +33,22 @@ app.delete('/api/tool-categories/:id', (req, res) => {
 });
 
 app.get('/api/tools', (req, res) => {
-  const { category_id } = req.query;
-  let tools;
+  const { category_id, search } = req.query;
+  let query = 'SELECT t.*, tc.name as category_name FROM tools t LEFT JOIN tool_categories tc ON t.category_id = tc.id WHERE 1=1';
+  const params: any[] = [];
+  
   if (category_id) {
-    tools = db.prepare('SELECT t.*, tc.name as category_name FROM tools t LEFT JOIN tool_categories tc ON t.category_id = tc.id WHERE t.category_id = ? ORDER BY t.featured DESC, t.sort_order').all(category_id);
-  } else {
-    tools = db.prepare('SELECT t.*, tc.name as category_name FROM tools t LEFT JOIN tool_categories tc ON t.category_id = tc.id ORDER BY t.featured DESC, t.sort_order').all();
+    query += ' AND t.category_id = ?';
+    params.push(category_id);
   }
+  
+  if (search) {
+    query += ' AND (t.name LIKE ? OR t.description LIKE ?)';
+    params.push(`%${search}%`, `%${search}%`);
+  }
+  
+  query += ' ORDER BY t.featured DESC, t.sort_order';
+  const tools = db.prepare(query).all(...params);
   res.json(tools);
 });
 

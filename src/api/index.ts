@@ -19,7 +19,14 @@ export const api = {
   updateToolCategory: (id: number, data: any) => fetchAPI(`/tool-categories/${id}`, { method: 'PUT', body: JSON.stringify(data) }),
   deleteToolCategory: (id: number) => fetchAPI(`/tool-categories/${id}`, { method: 'DELETE' }),
 
-  getTools: (categoryId?: number) => fetchAPI(categoryId ? `/tools?category_id=${categoryId}` : '/tools'),
+  getTools: (categoryId?: number, search?: string) => {
+    let url = '/tools';
+    const params = [];
+    if (categoryId) params.push(`category_id=${categoryId}`);
+    if (search) params.push(`search=${encodeURIComponent(search)}`);
+    if (params.length > 0) url += '?' + params.join('&');
+    return fetchAPI(url);
+  },
   getTool: (id: number) => fetchAPI(`/tools/${id}`),
   createTool: (data: any) => fetchAPI('/tools', { method: 'POST', body: JSON.stringify(data) }),
   updateTool: (id: number, data: any) => fetchAPI(`/tools/${id}`, { method: 'PUT', body: JSON.stringify(data) }),

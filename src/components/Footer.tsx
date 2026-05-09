@@ -7,12 +7,17 @@ const Footer = () => {
       <div className="container mx-auto px-4 py-12">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           <div>
-            <div className="flex items-center space-x-2 mb-4">
-              <Zap className="w-6 h-6 text-cyan-400" />
-              <span className="font-cyber text-lg font-bold text-cyan-400">AI NAV</span>
+            <div className="flex items-center space-x-3 mb-4">
+              <Zap className="w-8 h-8 text-cyan-400" />
+              <div>
+                <span className="font-cyber text-lg font-bold">
+                  <span className="text-cyan-400">NEURAL</span>
+                  <span className="text-pink-500">HUB</span>
+                </span>
+              </div>
             </div>
             <p className="text-gray-400 text-sm">
-              探索最前沿的AI工具，为你的创意和工作赋能。
+              AI TOOL DIRECTORY // 赛博导航
             </p>
           </div>
 
@@ -22,6 +27,7 @@ const Footer = () => {
               <li><Link to="/" className="text-gray-400 hover:text-cyan-400 transition-colors">首页</Link></li>
               <li><Link to="/tools" className="text-gray-400 hover:text-cyan-400 transition-colors">AI工具</Link></li>
               <li><Link to="/articles" className="text-gray-400 hover:text-cyan-400 transition-colors">资讯文章</Link></li>
+              <li><Link to="/admin" className="text-gray-400 hover:text-cyan-400 transition-colors">管理后台</Link></li>
             </ul>
           </div>
 
@@ -53,7 +59,7 @@ const Footer = () => {
         <div className="cyber-divider" />
 
         <div className="text-center text-gray-500 text-sm">
-          <p>&copy; 2024 AI导航. All rights reserved.</p>
+          <p>数据由服务器提供 · AI TOOL DIRECTORY // 赛博导航</p>
         </div>
       </div>
     </footer>
