@@ -6,6 +6,7 @@ import ToolDetailPage from './pages/ToolDetailPage';
 import ArticlesPage from './pages/ArticlesPage';
 import ArticleDetailPage from './pages/ArticleDetailPage';
 import AdminLayout from './components/admin/AdminLayout';
+import LoginPage from './pages/admin/LoginPage';
 import AdminDashboard from './pages/admin/Dashboard';
 import AdminToolCategories from './pages/admin/ToolCategories';
 import AdminTools from './pages/admin/Tools';
@@ -23,6 +24,7 @@ function App() {
         <Route path="/tool/:id" element={<ToolDetailPage />} />
         <Route path="/articles/:categoryId?" element={<ArticlesPage />} />
         <Route path="/article/:id" element={<ArticleDetailPage />} />
+        <Route path="/admin/login" element={<LoginPage />} />
         <Route path="/admin" element={<AdminLayout />}>
           <Route index element={<AdminDashboard />} />
           <Route path="categories" element={<AdminToolCategories />} />

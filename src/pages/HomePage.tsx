@@ -114,25 +114,15 @@ const HomePage = () => {
                 </div>
               </Link>
               
-              <div className="flex items-center space-x-4">
-                <nav className="hidden md:flex items-center space-x-4 text-sm">
-                  <a href="#" className="text-cyan-400 hover:text-cyan-300">博客</a>
-                  <span className="text-gray-600">|</span>
-                  <a href="#" className="text-cyan-400 hover:text-cyan-300">登录</a>
-                  <span className="text-gray-600">|</span>
-                  <Link to="/admin" className="text-cyan-400 hover:text-cyan-300">后台</Link>
-                </nav>
-                
-                <div className="relative">
-                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500" />
-                  <input
-                    type="text"
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder="搜索工具名称或描述..."
-                    className="cyber-input pl-10 pr-4 py-2 w-64 rounded"
-                  />
-                </div>
+              <div className="relative">
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500" />
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="搜索工具名称或描述..."
+                  className="cyber-input pl-10 pr-4 py-2 w-64 rounded"
+                />
               </div>
             </div>
           </div>

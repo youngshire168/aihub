@@ -56,6 +56,10 @@ interface ArticleCategory {
   sort_order: number;
 }
 
+interface User {
+  username: string;
+}
+
 interface Store {
   toolCategories: ToolCategory[];
   setToolCategories: (categories: ToolCategory[]) => void;
@@ -69,9 +73,13 @@ interface Store {
   setArticleCategories: (categories: ArticleCategory[]) => void;
   loading: boolean;
   setLoading: (loading: boolean) => void;
+  user: User | null;
+  setUser: (user: User | null) => void;
+  isLoggedIn: () => boolean;
+  logout: () => void;
 }
 
-export const useStore = create<Store>((set) => ({
+export const useStore = create<Store>((set, get) => ({
   toolCategories: [],
   setToolCategories: (categories) => set({ toolCategories: categories }),
   tools: [],
@@ -84,4 +92,8 @@ export const useStore = create<Store>((set) => ({
   setArticleCategories: (categories) => set({ articleCategories: categories }),
   loading: false,
   setLoading: (loading) => set({ loading }),
+  user: null,
+  setUser: (user) => set({ user }),
+  isLoggedIn: () => get().user !== null,
+  logout: () => set({ user: null }),
 }));

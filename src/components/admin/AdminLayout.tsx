@@ -1,8 +1,18 @@
-import { Link, Outlet, useLocation } from 'react-router-dom';
+import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { LayoutDashboard, FolderOpen, Wrench, Megaphone, FileText, Layers, LogOut } from 'lucide-react';
+import { useEffect } from 'react';
+import { useStore } from '../../store';
 
 const AdminLayout = () => {
   const location = useLocation();
+  const navigate = useNavigate();
+  const { isLoggedIn, logout } = useStore();
+
+  useEffect(() => {
+    if (!isLoggedIn()) {
+      navigate('/admin/login');
+    }
+  }, [isLoggedIn, navigate]);
 
   const menuItems = [
     { path: '/admin', label: '仪表盘', icon: LayoutDashboard, exact: true },
@@ -17,6 +27,15 @@ const AdminLayout = () => {
     if (exact) return location.pathname === path;
     return location.pathname.startsWith(path);
   };
+
+  const handleLogout = () => {
+    logout();
+    navigate('/admin/login');
+  };
+
+  if (!isLoggedIn()) {
+    return null;
+  }
 
   return (
     <div className="min-h-screen bg-gray-950">
@@ -47,7 +66,14 @@ const AdminLayout = () => {
             })}
           </nav>
 
-          <div className="absolute bottom-0 w-64 p-4 border-t border-cyan-400/20">
+          <div className="absolute bottom-0 w-64 p-4 border-t border-cyan-400/20 space-y-2">
+            <button
+              onClick={handleLogout}
+              className="flex items-center space-x-3 px-4 py-3 text-gray-400 hover:text-red-400 transition-colors w-full"
+            >
+              <LogOut className="w-5 h-5" />
+              <span>退出登录</span>
+            </button>
             <Link
               to="/"
               className="flex items-center space-x-3 px-4 py-3 text-gray-400 hover:text-cyan-400 transition-colors"
