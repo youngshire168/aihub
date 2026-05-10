@@ -315,10 +315,10 @@ const HomePage = () => {
               <div className="max-w-4xl mx-auto">
                 <div className="text-center mb-6">
                   <h2 className="font-cyber text-3xl md:text-4xl font-bold text-white mb-4">
-                    发现最佳 <span className="text-cyan-400">AI工具</span>
+                    发现优质新媒体 <span className="text-cyan-400">AI工具</span>
                   </h2>
                   <p className="text-gray-400 text-lg">
-                    探索前沿新兴的AI人工智能工具，提升您的工作效率和创造力
+                    探索前沿新兴的新媒体AI人工智能工具，提升您的工作效率和创造力
                   </p>
                 </div>
                 
@@ -385,16 +385,16 @@ const HomePage = () => {
                 <div className="flex flex-wrap justify-center gap-4 mt-4">
                   <span className="text-gray-500 text-sm">热门搜索:</span>
                   <button 
-                    onClick={() => setSearchQuery('AI绘画')}
+                    onClick={() => setSearchQuery('写作')}
                     className="text-cyan-400 text-sm hover:text-cyan-300 transition-colors"
                   >
-                    AI绘画
+                    写作
                   </button>
                   <button 
-                    onClick={() => setSearchQuery('ChatGPT')}
+                    onClick={() => setSearchQuery('作图')}
                     className="text-cyan-400 text-sm hover:text-cyan-300 transition-colors"
                   >
-                    ChatGPT
+                    作图
                   </button>
                   <button 
                     onClick={() => setSearchQuery('视频生成')}
@@ -403,10 +403,10 @@ const HomePage = () => {
                     视频生成
                   </button>
                   <button 
-                    onClick={() => setSearchQuery('编程辅助')}
+                    onClick={() => setSearchQuery('学习')}
                     className="text-cyan-400 text-sm hover:text-cyan-300 transition-colors"
                   >
-                    编程辅助
+                    学习
                   </button>
                 </div>
               </div>
